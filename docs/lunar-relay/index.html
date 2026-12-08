@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunar Relay</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="console-header">
+  <h1 class="wordmark"><span class="mission-symbol" aria-hidden="true"></span>Lunar Relay</h1>
+  <span class="mission-meta">Simulated mission <span aria-hidden="true">/</span> 06 min</span>
+</header>
+
+<section class="mission-brief" aria-label="How to use Lunar Relay">
+  <strong>Get three rover files to Earth.</strong>
+  <p>The rover uploads to the relay when it is in range. The relay holds the files until it can send them to Earth. Use the queue arrows to decide what goes first, then press Play.</p>
+</section>
+
+<main class="console">
+  <section class="hero" aria-label="Mission scope">
+    <div class="panel-title"><h2>Rover → Relay → Earth</h2><span>Schematic · not to scale</span></div>
+    <canvas id="scope" width="640" height="360" role="img" aria-label="Lunar orbital schematic"></canvas>
+    <dl class="metrics">
+      <div><dt>Delivered</dt><dd id="delivered">0 MB</dd></div>
+      <div><dt>Awaiting uplink</dt><dd id="queue">0 MB</dd></div>
+      <div><dt>Mission elapsed</dt><dd id="clock">T+00:00:00</dd></div>
+    </dl>
+  </section>
+
+  <aside class="panel" aria-label="Data queue">
+    <div class="panel-title"><h2>File priority</h2><span id="notices" class="notices" aria-live="polite"></span></div>
+    <ol id="queue-list" class="queue" role="list"></ol>
+    <div class="links">
+      <span id="rover-link">ROVER: IDLE</span>
+      <span id="earth-link">EARTH: IDLE</span>
+    </div>
+  </aside>
+</main>
+
+<section class="timeline" aria-label="Contact timeline">
+  <div class="panel-title">
+    <h2>Connection schedule</h2>
+    <span id="next-contact"></span>
+  </div>
+  <div class="timeline-scroller">
+    <div class="timeline-track">
+      <ol id="schedule" class="schedule"></ol>
+      <span id="playhead" class="marker" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<section class="transport" aria-label="Transport controls">
+  <button id="play" class="btn" aria-label="Start or pause simulation">Start</button>
+  <button id="step" class="btn" aria-label="Advance one second">+1 sec</button>
+  <button id="reset" class="btn" aria-label="Reset mission">Reset</button>
+  <label for="speed">Speed</label>
+  <select id="speed">
+    <option value="1">1x</option>
+    <option value="4">4x</option>
+    <option value="12">12x</option>
+    <option value="24">24x</option>
+    <option value="60">60x</option>
+  </select>
+</section>
+
+
+</body>
+</html>

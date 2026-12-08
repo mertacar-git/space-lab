@@ -1,0 +1,51 @@
+{
+  "a17": {
+    "name": "Apollo 17 S-IVB",
+    "lat": -4.1681,
+    "lon": -12.3307,
+    "group": "known-impact",
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_impact.html"
+  },
+  "a16": {
+    "name": "Apollo 16 S-IVB",
+    "lat": 1.921,
+    "lon": -24.623,
+    "group": "known-impact",
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_impact.html"
+  },
+  "m13": {
+    "name": "Catalog meteoroid event 00013",
+    "lat": 1.55,
+    "lon": -16.91,
+    "group": "catalog-location",
+    "source": "https://doi.org/10.5281/zenodo.7787610"
+  },
+  "m14": {
+    "name": "Catalog meteoroid event 00014",
+    "lat": 33.02,
+    "lon": 137.22,
+    "group": "catalog-location",
+    "source": "https://doi.org/10.5281/zenodo.7787610"
+  },
+  "m24": {
+    "name": "Catalog meteoroid event 00024",
+    "lat": -7.28,
+    "lon": 19.78,
+    "group": "catalog-location",
+    "source": "https://doi.org/10.5281/zenodo.7787610"
+  },
+  "m25": {
+    "name": "Catalog meteoroid event 00025",
+    "lat": 1.68,
+    "lon": -8.15,
+    "group": "catalog-location",
+    "source": "https://doi.org/10.5281/zenodo.7787610"
+  },
+  "m27": {
+    "name": "Catalog meteoroid event 00027",
+    "lat": 2.43,
+    "lon": 43.31,
+    "group": "catalog-location",
+    "source": "https://doi.org/10.5281/zenodo.7787610"
+  }
+}

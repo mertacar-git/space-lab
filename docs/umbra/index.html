@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive lunar mission recovery simulator.">
+<title>UMBRA · Lunar Operations</title>
+  <script type="module" crossorigin src="./assets/index-BQMbqneU.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-Dn6iX4Ro.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BziurQB5.css">
+</head>
+<body>
+<header><a class="brand" href="./" aria-label="Umbra home"><i aria-hidden="true"></i>UMBRA</a><span class="header-label">LUNAR OPERATIONS LAB</span><span class="mode">Synthetic exercise</span></header>
+<main>
+  <section class="intro">
+    <div><p class="eyebrow">SOUTH POLAR TRAVERSE</p><h1>Recover the rover.</h1><p>The orbital relay went dark. Compare two recovery plans from the same outage and see which commands reach the surface.</p></div>
+    <div class="incident"><i></i><div><strong>Orbital relay offline</strong><span>Shackleton rim · 40 simulated minutes</span></div></div>
+  </section>
+  <form id="relay-settings" class="relay-settings">
+    <div><strong>Surface relay site</strong><span>Click either map or enter a grid cell to test a different site.</span></div>
+    <label>Column <input id="site-x" type="number" min="0" max="79" value="25" required></label>
+    <label>Row <input id="site-y" type="number" min="0" max="79" value="64" required></label>
+    <button id="recalculate" type="submit" disabled>Run comparison</button>
+    <output id="site-info" aria-live="polite"></output>
+  </form>
+  <section aria-label="Recovery plan comparison" class="comparison">
+    <article class="plan" data-plan="shelter">
+      <div class="plan-head"><div><p class="eyebrow">LEFT REPLAY</p><select class="plan-select" aria-label="Left recovery plan"><option value="shelter">Reach sunlight</option><option value="relay">Build a surface relay</option><option value="wait">Hold position</option></select></div><span class="stamp">LOLA / 20 M</span></div>
+      <div class="terrain"><canvas role="img" aria-label="Terrain view for left recovery plan"></canvas><div class="map-label">SHACKLETON RIM</div></div>
+      <div class="telemetry"></div><p class="callout"></p>
+      <div class="energy"><span>Battery reserve</span><canvas role="img" aria-label="Battery reserve, left plan"></canvas></div>
+    </article>
+    <article class="plan" data-plan="relay">
+      <div class="plan-head"><div><p class="eyebrow">RIGHT REPLAY</p><select class="plan-select" aria-label="Right recovery plan"><option value="shelter">Reach sunlight</option><option value="relay" selected>Build a surface relay</option><option value="wait">Hold position</option></select></div><span class="stamp">LOLA / 20 M</span></div>
+      <div class="terrain"><canvas role="img" aria-label="Terrain view for right recovery plan"></canvas><div class="map-label">SHACKLETON RIM</div></div>
+      <div class="telemetry"></div><p class="callout"></p>
+      <div class="energy"><span>Battery reserve</span><canvas role="img" aria-label="Battery reserve, right plan"></canvas></div>
+    </article>
+  </section>
+  <p class="map-legend"><span><i></i> Rover A</span><span><i></i> Rover B</span><span><i></i> Lander</span><span>Ring: last-known area or relay site · Drag to rotate</span></p>
+  <section class="time-panel" aria-label="Mission playback">
+    <div class="controls"><button id="play" disabled>Play comparison</button><button id="reset" disabled>Reset</button><label><input id="truth" type="checkbox" disabled> Reveal simulated state</label><output id="clock">T+00 min</output></div>
+    <input id="time" type="range" min="0" max="40" step="1" value="0" aria-label="Mission minute" disabled>
+    <div class="ticks"><span>OUTAGE · 00</span><span>13</span><span>26</span><span>END · 40 MIN</span></div>
+  </section>
+  <section class="assessment" aria-labelledby="assessment-title">
+    <h2 id="assessment-title">Recovery assessment</h2>
+    <p id="recommendation"></p>
+    <div class="table-scroll"><table><thead><tr><th>Plan</th><th>Both operational</th><th>Mean data</th><th>Lowest reserve</th></tr></thead><tbody id="assessment-results"></tbody></table></div>
+    <details><summary>Inspect the five initial-state cases</summary><div id="case-results" class="table-scroll"></div></details>
+  </section>
+  <section class="logs"><h2>Mission log</h2><div id="logs" class="log-grid"></div></section>
+  <p id="error" role="alert"></p>
+</main>
+</body>
+</html>

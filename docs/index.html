@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mert Açar'ın Ay operasyonları ve Apollo kayıtları üzerine üç etkileşimli simülasyonu.">
+<title>Moon Operations Lab — Mert Açar</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="mast">
+  <p class="brand"><span aria-hidden="true"></span>Moon Operations Lab</p>
+  <a class="gh" href="https://github.com/mertacar-git">Mert Açar · GitHub</a>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Ay görevleri,<br><em>tarayıcıda.</em></h1>
+    <p>Bir gezgini kurtar, Apollo kayıtlarından bir çarpmayı konumlandır, Ay’dan Dünya’ya veri aktar.</p>
+  </section>
+
+  <section class="feature">
+    <div class="feature-copy">
+      <p class="eyebrow">Ay yüzeyi operasyonları</p>
+      <h2>UMBRA</h2>
+      <p>Shackleton sırtında yörünge rölesi arızalandı. Yeni bir yüzey rölesi noktası seç ve ulaşan komutlarla bilim verisinin nasıl değiştiğini izle.</p>
+      <p class="result"><strong>64 MB → 24 MB</strong><span>Röle noktasını değiştirince Dünya’ya ulaşan veri</span></p>
+      <div class="links">
+        <a class="primary" href="umbra/">Canlı demo</a>
+        <a class="secondary" href="https://github.com/mertacar-git/umbra">Kaynak repo</a>
+        <a class="secondary" href="umbra/replay.mp4">Kısa video</a>
+      </div>
+    </div>
+    <img class="feature-image" src="assets/umbra.webp" alt="Shackleton sırtı üzerinde iki gezgin, iniş aracı ve yüzey bağlantısı">
+  </section>
+
+  <section class="project-grid">
+    <article class="project">
+      <img class="project-image" src="assets/apollo.webp" alt="Ay haritasında çarpma tahmini ve arşiv konumu" loading="lazy">
+      <div class="project-copy">
+        <p class="eyebrow">Arşiv ve ters problem</p>
+        <h2>Apollo Blind</h2>
+        <p>Yedi gerçek Apollo vakasında sismik varış anlarını düzenle, iki yayılım modelini karşılaştır ve arşiv konumunu aç.</p>
+        <div class="links">
+          <a class="primary" href="apollo-blind/">Canlı demo</a>
+          <a class="secondary" href="https://github.com/mertacar-git/apollo-blind">Kaynak repo</a>
+          <a class="secondary" href="apollo-blind/replay.mp4">Video</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <img class="project-image" src="assets/relay.webp" alt="Gezgin, Ay rölesi ve Dünya arasındaki veri aktarım şeması" loading="lazy">
+      <div class="project-copy">
+        <p class="eyebrow">Haberleşme simülasyonu</p>
+        <h2>Lunar Relay</h2>
+        <p>Üç dosyanın sırasını değiştir. Gezginin sağlık dosyasını öne almak teslimatı T+318 saniyeden T+165 saniyeye çekiyor.</p>
+        <div class="links">
+          <a class="primary" href="lunar-relay/">Canlı demo</a>
+          <a class="secondary" href="https://github.com/mertacar-git/lunar-relay">Kaynak repo</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="access-note">Demolar herkese açık. Kaynak repoları erişim izni gerektirir.</footer>
+</main>
+</body>
+</html>

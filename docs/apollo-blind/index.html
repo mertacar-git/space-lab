@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Locate an Apollo-era lunar impact from archival seismic traces.">
+<title>Apollo Blind · Lunar Seismic Lab</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="mast"><span class="identity"><i aria-hidden="true"></i>Apollo Blind</span><span id="archive">LUNAR SEISMIC LAB</span></header>
+<main>
+  <section class="intro">
+    <div><p class="eyebrow" id="case-date"></p><h1>Find the impact.</h1><p>Edit first-arrival picks from Apollo seismometers, solve for the impact, and compare your estimate with the archive.</p></div>
+    <div class="case-select"><label for="case">Archive case</label><select id="case" disabled></select></div>
+  </section>
+  <div class="workspace">
+    <section class="map-card" aria-label="Lunar map">
+      <div class="map-head"><span>LUNAR SURFACE</span><button id="center" type="button">Center map</button></div>
+      <canvas id="globe" role="img" aria-label="Rotatable Moon with station markers and impact estimate"></canvas>
+      <div class="legend"><span class="station">Stations</span><span class="estimate">Estimate</span><span class="region">Fit region</span><span class="reference">Archive reference</span></div>
+      <div class="results"><div><small>BEST FIT</small><strong id="fit">—</strong></div><div><small id="reference-label">REFERENCE DISTANCE</small><strong id="error-km">Locked</strong></div></div>
+      <p id="map-status" aria-live="polite">Solve the current picks to plot an estimate.</p>
+      <div class="region-panel">
+        <h2>Candidate regions</h2>
+        <p>Choose a region to center it on the Moon and overlay its predicted arrivals.</p>
+        <div id="region-options"></div>
+        <p id="region-diagnostic" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="evidence" aria-labelledby="evidence-title">
+      <div class="section-head"><div><h2 id="evidence-title">Seismic records</h2><p>All traces share the same time axis. Move each pick on its waveform, or enter seconds.</p></div><button id="reset" type="button">Reset picks</button></div>
+      <div id="traces"></div>
+      <div class="trace-axis" aria-label="Shared waveform time axis"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500 s</span></div>
+      <div class="actions"><button id="solve" disabled>Locate impact</button><button id="reveal" disabled>Reveal reference</button></div>
+      <p id="analysis-status" aria-live="polite"></p>
+    </section>
+  </div>
+  <section class="comparison model-panel" aria-labelledby="model-title">
+    <div><h2 id="model-title">Propagation models</h2><p>Both models use the same enabled stations, picks, offsets and uncertainties.</p></div>
+    <p id="model-status" aria-live="polite">Locate the impact to compare the two models.</p>
+    <div id="model-results" class="model-grid"></div>
+    <details class="travel-details">
+      <summary>Travel-time curves and model assumptions</summary>
+      <canvas id="travel-curves" width="720" height="220" role="img" aria-label="P arrival travel time by epicentral angle for the two models"></canvas>
+      <p>Dashed: constant effective speed. Solid: TauP mantle P, Pn and Pdiff from a reduced radial VPREMOON profile. Surface source and receivers, 0.5° sampling.</p>
+      <p>The lunar core placeholders only allow the TauP profile to compile. Core-transmitted phases are omitted. The model does not include lateral structure or terrain. <a href="https://doi.org/10.1016/j.pepi.2012.03.009">VPREMOON reference</a></p>
+    </details>
+  </section>
+  <section class="comparison" aria-labelledby="experiment-title">
+    <div><h2 id="experiment-title">Stress test</h2><p>Compare the same picks with all stations, a missing station, a shifted clock, and wider uncertainty.</p></div>
+    <div class="experiment-controls"><label>Omit <select id="omit-station"></select></label><label>Clock at <select id="clock-station"></select></label><label>Offset (s) <input id="offset" type="number" min="-120" max="120" step="0.5" value="0"></label><button id="run-experiments" disabled>Compare scenarios</button></div>
+    <p id="comparison" aria-live="polite"></p>
+    <div id="experiment-results" class="experiment-grid"></div>
+  </section>
+  <footer>Records: Apollo Passive Seismic Experiments (XA) · Map: NASA LROC / Scientific Visualization Studio</footer>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
