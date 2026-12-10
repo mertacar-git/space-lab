@@ -1,0 +1,7 @@
+profile,plan,outages,unmet,chargingCuts,cableMeters,buildAt,roverWh,reserves
+nominal,short,0,0,0,180,22,33,105
+nominal,separate,0,0,0,260,30,48,105
+shared,short,29,145,29,180,22,33,265
+shared,separate,0,0,0,260,30,48,105
+early,short,49,245,49,180,22,33,265
+early,separate,18,90,18,260,30,48,105

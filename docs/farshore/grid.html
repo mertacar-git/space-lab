@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare two lunar power cable routes through the same feeder failure.">
+<title>FARSHORE — Feeder Failure</title>
+  <script type="module" crossorigin src="./assets/feederFailure-cFG3EfCm.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/graphics-BSrEt_2f.js">
+  <link rel="modulepreload" crossorigin href="./assets/view-CFxo_d24.js">
+  <link rel="stylesheet" crossorigin href="./assets/view-BF19DzFe.css">
+</head>
+<body>
+<header class="mast"><a href="./" class="logo">◒ FARSHORE</a><a href="./">First Shadow</a><span id="clock">T+00 MIN</span></header>
+<main>
+<section class="intro">
+<div><p class="kicker">LUNAR POWER NETWORK</p><h1>Feeder Failure</h1><p>Compare two cable routes on the same terrain. Jump to the crossing failure to see which route keeps the habitat powered.</p></div>
+<label>Scenario<select id="profile"><option value="shared">Shared crossing failure</option><option value="early">Early crossing failure</option><option value="nominal">No failure</option></select></label>
+</section>
+<section class="operations">
+<article class="bay"><div class="bay-head"><h2>Shared crossing</h2><span id="state-0"></span></div><div class="viewport" id="view-0"></div><div class="metrics" id="metrics-0"></div></article>
+<article class="bay"><div class="bay-head"><h2>Separate corridor</h2><span id="state-1"></span></div><div class="viewport" id="view-1"></div><div class="metrics" id="metrics-1"></div></article>
+</section>
+<div class="grid-legend"><span>● Live</span><span>● Connected / no flow</span><span>● Under construction</span><span>● Severed</span></div>
+<section class="timeline" aria-label="Mission replay">
+<div class="transport"><button id="play">Play mission</button><button id="fault-jump">Go to failure</button><button id="export">Export replay</button><a href="./grid-results.csv" download>Download six-run CSV</a></div>
+<label for="scrub">Mission time</label><input id="scrub" type="range" min="0" max="60" value="0" aria-label="Mission time">
+<p id="grid-now" role="status"></p>
+</section>
+<section class="logs" id="grid-logs" aria-label="Event timelines"></section>
+<footer>NASA LOLA terrain · Illustrative energy capacities and illumination</footer>
+</main>
+</body>
+</html>

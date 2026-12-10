@@ -21,7 +21,7 @@ async function copy(source, target) {
   await cp(source, target, { recursive: true });
 }
 
-const siteNames = ['umbra', 'apollo-blind', 'lunar-relay'];
+const siteNames = ['umbra', 'apollo-blind', 'lunar-relay', 'farshore'];
 const provenance = {};
 for (const name of siteNames) {
   const source = resolve(projects, name);
@@ -29,6 +29,10 @@ for (const name of siteNames) {
   if (status.trim()) throw new Error(`Commit the selected source checkout before packaging ${name}`);
   provenance[name] = execFileSync('git', ['-C', source, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 }
+const farshore = resolve(projects, 'farshore');
+execFileSync(process.execPath, [resolve(farshore, 'node_modules/vite/bin/vite.js'), 'build'],
+  { cwd: farshore, stdio: 'inherit' });
+await copy(resolve(farshore, 'dist'), resolve(docs, 'farshore'));
 await copy(resolve(umbra, 'dist'), resolve(docs, 'umbra'));
 await copy(resolve(umbra, 'demo.mp4'), resolve(docs, 'umbra/replay.mp4'));
 await copy(resolve(umbra, 'node_modules/three/LICENSE'), resolve(docs, 'umbra/THIRD-PARTY.txt'));

@@ -1,1 +1,2 @@
 docs/umbra/assets/three-*.js whitespace=-blank-at-eol
+docs/farshore/assets/graphics-*.js -whitespace

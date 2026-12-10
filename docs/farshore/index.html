@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FARSHORE — Lunar Construction Lab</title>
+<meta name="description" content="Build and power a habitat on lunar terrain, then branch the same mission to compare recovery decisions.">
+  <script type="module" crossorigin src="./assets/firstShadow-BYXH6K5f.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/graphics-BSrEt_2f.js">
+  <link rel="modulepreload" crossorigin href="./assets/view-CFxo_d24.js">
+  <link rel="stylesheet" crossorigin href="./assets/view-BF19DzFe.css">
+</head>
+<body>
+<header class="mast"><a href="./" class="logo"><span aria-hidden="true">◒</span> FARSHORE</a><a href="./grid.html">Feeder Failure</a><span id="clock">T+00 MIN</span></header>
+<main>
+<section class="intro">
+<div><p class="kicker">SOUTH POLAR SURFACE</p><h1>First Shadow</h1><p>Build a habitat. Ride out an uplink outage. Rewind one decision and see what happens to the power grid.</p></div>
+<label>Relay site <select id="relay-site"><option value="ridge">Ridge</option><option value="low">Low ground</option></select></label><label>Fault profile <select id="fault"><option value="compound">Battery + uplink failure</option><option value="nominal">Nominal</option><option value="battery">Battery failure</option><option value="blackout">Uplink failure</option><option value="line">Battery + uplink + feeder</option></select></label>
+</section>
+<section class="operations">
+<article class="bay">
+  <div class="bay-head"><label>Primary branch <select id="primary"><option value="0">Finish the power line</option><option value="1">Deliver the spare battery</option><option value="2">Wait for Earth command</option><option value="3">Local autonomy</option></select></label><span id="state-a"></span></div>
+  <div class="viewport" id="view-a"></div><div class="metrics" id="metrics-a"></div>
+</article>
+<article class="bay">
+  <div class="bay-head"><label>Comparison branch <select id="secondary"><option value="0">Finish the power line</option><option value="1" selected>Deliver the spare battery</option><option value="2">Wait for Earth command</option><option value="3">Local autonomy</option></select></label><span id="state-b"></span></div>
+  <div class="viewport" id="view-b"></div><div class="metrics" id="metrics-b"></div>
+</article>
+</section>
+<section class="timeline" aria-label="Replay controls">
+<div class="transport"><button id="play">Play mission</button><button id="branch">Go to decision</button><button id="download">Export replay</button><button id="upload">Import replay</button><input id="replay-file" type="file" accept=".json,application/json" hidden><span id="status" role="status">Loading terrain…</span></div>
+<label for="scrub">Mission time</label><input id="scrub" type="range" min="0" max="78" value="0">
+<div class="markers"><span>T+00</span><span>T+18 · decision</span><span>T+49 · shadow</span><span>T+78</span></div>
+</section>
+<section class="logs"><article><h2>Decision log</h2><p>Jump to an event or open the event that triggered it.</p><div id="events"></div></article><article><h2>Surface telemetry</h2><p>Primary branch · live at selected time</p><div id="telemetry"></div></article></section>
+<footer>Terrain from NASA LOLA · Illustrative hardware, fault profiles and light window</footer>
+</main>
+</body>
+</html>
